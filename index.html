@@ -460,18 +460,19 @@ textarea{min-height:110px; resize:vertical}
    Mismo sistema que el resto: tarjetas con --line y --r-m, círculo
    petróleo con borde lima (como los pasos del Método). */
 .redes-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:48px}
-.red{display:flex; align-items:center; gap:16px; min-width:0; padding:20px 22px; border:1px solid var(--line); border-radius:var(--r-m); background:var(--bg); color:var(--fg); text-decoration:none; transition:border-color .2s, transform .2s, box-shadow .2s}
-.red:hover{border-color:var(--accent-text); transform:translateY(-2px); box-shadow:0 18px 40px -28px rgba(3,35,47,.6)}
-.red-ico{flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--petroleo); border:2px solid var(--lima); color:var(--lima)}
-.red-ico svg{width:24px; height:24px}
+/* [2026-12-08] Redes: círculo, ícono y texto +33 %; tarjeta del mismo alto (94 px) con borde lima de 3 px. */
+.red{display:flex; align-items:center; gap:16px; min-width:0; min-height:94px; padding:7px 20px; border:3px solid var(--lima); border-radius:var(--r-m); background:var(--bg); color:var(--fg); text-decoration:none; transition:border-color .2s, transform .2s, box-shadow .2s}
+.red:hover{border-color:var(--lima-oscura); transform:translateY(-2px); box-shadow:0 18px 40px -28px rgba(3,35,47,.6)}
+.red-ico{flex:none; width:69px; height:69px; border-radius:50%; display:grid; place-items:center; background:var(--petroleo); border:2.5px solid var(--lima); color:var(--lima)}
+.red-ico svg{width:56px; height:56px} /* +75 %: máximo que cabe en el círculo de 69 px sin tocar el borde (WhatsApp es el más ancho) */
 .red-txt{flex:1; min-width:0}
-.red-txt b{display:block; font-size:17px; font-weight:900; line-height:1.25}
-.red-txt span{display:block; margin-top:2px; color:var(--fg-muted); font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.red-go{flex:none; width:20px; height:20px; color:var(--accent-text)}
+.red-txt b{display:block; font-size:22.6px; font-weight:900; line-height:1.15}
+.red-txt span{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; margin-top:2px; color:var(--fg-muted); font-size:19.3px; line-height:1.2; overflow:hidden; white-space:normal; overflow-wrap:anywhere}
+.red-go{flex:none; width:26.6px; height:26.6px; color:var(--accent-text)}
 .redes-acciones{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px}
 .redes-acciones .btn-line{color:var(--fg)}
 @media (max-width: 960px){ .redes-grid{grid-template-columns:repeat(2, minmax(0, 1fr))} }
-@media (max-width: 600px){ .redes-grid{grid-template-columns:1fr} .red{padding:18px} .red-txt span{white-space:normal; overflow-wrap:anywhere} .redes-acciones .btn{flex:1 1 100%; justify-content:center} }
+@media (max-width: 600px){ .redes-grid{grid-template-columns:1fr} .red{padding:7px 14px; gap:12px} .redes-acciones .btn{flex:1 1 100%; justify-content:center} }
 
 /* Número de WhatsApp visible (se deriva de CONFIG.whatsapp) */
 .wa-num{white-space:nowrap}
@@ -936,10 +937,10 @@ footer a:hover{color:var(--lima)}
     <p class="lede">Siga el análisis de la firma y escríbanos por el canal que prefiera. Estos son los únicos perfiles oficiales de Consensus Estrategia.</p>
     <div class="redes-grid">
       <a class="red wa-only" href="https://wa.me/523314869677?text=Hola%20Consensus%20Estrategia%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa data-red="whatsapp"><span class="red-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="red-txt"><b>WhatsApp</b><span data-wa-num>33 1486 9677</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
-      <a class="red" href="https://consensusestrategia.github.io/Home/" target="_blank" rel="noopener" data-red="web"><span class="red-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="red-txt"><b>Página oficial</b><span>consensusestrategia.github.io</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
-      <a class="red" href="https://www.instagram.com/consensusestrategia/" target="_blank" rel="noopener" data-red="instagram"><span class="red-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="red-txt"><b>Instagram</b><span>@consensusestrategia</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://consensusestrategia.github.io/Home/" target="_blank" rel="noopener" data-red="web"><span class="red-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="red-txt"><b>Página oficial</b><span>consensusestrategia<wbr>.github.io</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://www.instagram.com/consensusestrategia/" target="_blank" rel="noopener" data-red="instagram"><span class="red-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="red-txt"><b>Instagram</b><span>@consensus<wbr>estrategia</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
       <a class="red" href="https://www.facebook.com/share/19wMXY6VQg/" target="_blank" rel="noopener" data-red="facebook"><span class="red-ico"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span class="red-txt"><b>Facebook</b><span>Consensus Estrategia</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
-      <a class="red" href="https://www.youtube.com/@CONSENSUSESTRATEGIA" target="_blank" rel="noopener" data-red="youtube"><span class="red-ico"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><span class="red-txt"><b>YouTube</b><span>@CONSENSUSESTRATEGIA</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://www.youtube.com/@CONSENSUSESTRATEGIA" target="_blank" rel="noopener" data-red="youtube"><span class="red-ico"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><span class="red-txt"><b>YouTube</b><span>@CONSENSUS<wbr>ESTRATEGIA</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
       <a class="red" href="mailto:consensusestrategia@gmail.com" data-mail data-red="correo"><span class="red-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="red-txt"><b>Correo</b><span data-mail-txt>consensusestrategia@gmail.com</span></span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
     </div>
     <div class="redes-acciones">
@@ -1627,7 +1628,12 @@ if (waListo){
   $$('[data-wa]').forEach(a => { a.href = waLink(CONFIG.waSaludo); });
 }
 $$('[data-mail]').forEach(a => { a.href = 'mailto:' + CONFIG.email; });
-$$('[data-mail-txt]').forEach(el => { el.textContent = CONFIG.email; });
+$$('[data-mail-txt]').forEach(el => {
+  /* Corte limpio antes de la arroba cuando el correo no cabe en una línea. */
+  const i = CONFIG.email.indexOf('@');
+  if (i > 0) el.replaceChildren(CONFIG.email.slice(0, i), document.createElement('wbr'), CONFIG.email.slice(i));
+  else el.textContent = CONFIG.email;
+});
 
 /* ═══════════════════════════════════════════════════════════
    12b · REDES: enlaces, tarjeta de contacto y compartir
