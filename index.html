@@ -518,7 +518,7 @@ footer a:hover{color:var(--lima)}
    [2026-12-08] Dos lienzos fijos, uno por lado, a todo lo alto de la ventana.
    Solo en pantallas de 1340 px o más, donde el margen lateral queda libre.
    No reciben clics y quedan debajo del encabezado y los botones flotantes. */
-.circuito{display:none; position:fixed; top:0; height:100vh; height:100dvh; width:calc((100vw - var(--w)) / 2 - 16px); z-index:40; pointer-events:none}
+.circuito{display:none; position:fixed; top:0; height:100vh; height:100dvh; width:min(180px, calc(((100vw - var(--w)) / 2 - 16px) / 2)); /* [2026-12-08] mitad del margen libre, pegada al borde exterior, tope 180 px */ z-index:40; pointer-events:none}
 .circuito-izq{left:0}
 .circuito-der{right:0}
 @media (min-width: 1340px){ .circuito{display:block} }
@@ -1802,7 +1802,8 @@ addEventListener('unhandledrejection', e => manejarError(e.reason));
     while (y < h + 12) {
       y += 28 + Math.random() * 64; p.push([x, y]);
       if (Math.random() < .55) {
-        let nx = x + (Math.random() < .5 ? -1 : 1) * (10 + Math.random() * 18);
+        const salto = Math.min(18, (hi - lo) / 3);
+        let nx = x + (Math.random() < .5 ? -1 : 1) * (salto * .5 + Math.random() * salto);
         nx = Math.max(lo, Math.min(hi, nx)); y += Math.abs(nx - x); x = nx; p.push([x, y]);
       }
     }
@@ -1834,7 +1835,7 @@ addEventListener('unhandledrejection', e => manejarError(e.reason));
       L.w = r.width; L.h = r.height;
       L.c.width = Math.max(1, Math.round(L.w * dpr)); L.c.height = Math.max(1, Math.round(L.h * dpr));
       L.x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.max(2, Math.round(L.w / 24));
+      const n = Math.max(3, Math.round(L.w / 20));
       L.pistas = []; for (let i = 0; i < n; i++) L.pistas.push(pista(6 + (L.w - 12) * (i + .5) / n, L.h, 6, L.w - 6));
       L.pulsos = []; for (let i = 0; i < n * 3; i++) L.pulsos.push(nuevo(L, true));
     });
