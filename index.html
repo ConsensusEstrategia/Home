@@ -157,6 +157,11 @@ section{padding:clamp(72px, 10vw, 128px) 0; scroll-margin-top:84px}
 .nav a{text-decoration:none; font-weight:500; font-size:15px; color:#CFE0DD}
 .nav a:hover{color:var(--lima)}
 .nav a[aria-current="true"]{color:var(--lima)}
+/* Con el enlace Redes el menú necesita un poco menos de aire entre 1021 y 1120 px */
+.nav a{white-space:nowrap}
+/* Corrección: el botón Agendar diagnóstico quedaba lima sobre lima al estar en Contacto */
+.nav .btn[aria-current="true"]{color:var(--petroleo)}
+@media (min-width: 1021px) and (max-width: 1120px){ .nav{gap:16px} }
 .nav .btn{padding:11px 18px; font-size:14.5px; color:var(--petroleo)}
 .top-actions{display:flex; align-items:center; gap:4px; margin-left:8px}
 .burger, .theme{background:none; border:0; color:#fff; padding:8px; cursor:pointer; line-height:0}
@@ -451,9 +456,51 @@ textarea{min-height:110px; resize:vertical}
 .wa-nota{font-size:13px; color:var(--tinta-suave); margin:10px 0 0; line-height:1.5}
 @media (max-width: 900px){ .contact{grid-template-columns:1fr} .row{grid-template-columns:1fr} }
 
+/* ═══════════ REDES ═══════════
+   Mismo sistema que el resto: tarjetas con --line y --r-m, círculo
+   petróleo con borde lima (como los pasos del Método). */
+.redes-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:48px}
+.red{display:flex; align-items:center; gap:16px; min-width:0; padding:20px 22px; border:1px solid var(--line); border-radius:var(--r-m); background:var(--bg); color:var(--fg); text-decoration:none; transition:border-color .2s, transform .2s, box-shadow .2s}
+.red:hover{border-color:var(--accent-text); transform:translateY(-2px); box-shadow:0 18px 40px -28px rgba(3,35,47,.6)}
+.red-ico{flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--petroleo); border:2px solid var(--lima); color:var(--lima)}
+.red-ico svg{width:24px; height:24px}
+.red-txt{flex:1; min-width:0}
+.red-txt b{display:block; font-size:17px; font-weight:900; line-height:1.25}
+.red-txt span{display:block; margin-top:2px; color:var(--fg-muted); font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.red-go{flex:none; width:20px; height:20px; color:var(--accent-text)}
+.redes-acciones{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px}
+.redes-acciones .btn-line{color:var(--fg)}
+@media (max-width: 960px){ .redes-grid{grid-template-columns:repeat(2, minmax(0, 1fr))} }
+@media (max-width: 600px){ .redes-grid{grid-template-columns:1fr} .red{padding:18px} .red-txt span{white-space:normal; overflow-wrap:anywhere} .redes-acciones .btn{flex:1 1 100%; justify-content:center} }
+
+/* Número de WhatsApp visible (se deriva de CONFIG.whatsapp) */
+.wa-num{white-space:nowrap}
+.channels .wa-num{color:inherit; font-size:inherit}
+
+/* ═══════════ BOTÓN IR ARRIBA ═══════════
+   Aparece al bajar por la página. Pulso suave en lima; con
+   movimiento reducido la regla global apaga la animación. */
+.arriba{position:fixed; right:clamp(14px, 2.4vw, 28px); bottom:clamp(14px, 2.4vw, 28px); z-index:80; display:inline-flex; align-items:center; gap:8px; padding:12px 18px 12px 14px; border:0; border-radius:999px; background:var(--lima); color:var(--petroleo); font:900 14px/1 var(--f-display); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; box-shadow:0 12px 28px -10px rgba(0,0,0,.5); opacity:0; visibility:hidden; transform:translateY(16px); transition:opacity .25s, transform .25s, visibility .25s, bottom .3s, background .2s}
+.arriba svg{width:20px; height:20px; flex:none}
+.arriba.ver{opacity:1; visibility:visible; transform:none; animation:arriba-pulso 1.6s ease-in-out infinite}
+.arriba:hover{background:#C9F26A; animation-play-state:paused}
+.arriba:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 7px var(--petroleo); animation-play-state:paused}
+@keyframes arriba-pulso{
+  0%{box-shadow:0 0 0 0 rgba(182,231,64,.75), 0 12px 28px -10px rgba(0,0,0,.5); filter:brightness(1)}
+  50%{filter:brightness(1.18)}
+  70%{box-shadow:0 0 0 16px rgba(182,231,64,0), 0 12px 28px -10px rgba(0,0,0,.5)}
+  100%{box-shadow:0 0 0 0 rgba(182,231,64,0), 0 12px 28px -10px rgba(0,0,0,.5); filter:brightness(1)}
+}
+/* Aire final para que el botón flotante no tape la última línea del pie */
+body > footer{padding-bottom:92px}
+/* En pantallas angostas el aviso inferior no tapa el botón */
+@media (max-width: 600px){ .toast.show ~ .arriba{bottom:84px} }
+
 /* ═══════════ PIE ═══════════ */
 footer{background:#021A23; color:#A9BDBE; padding:64px 0 34px; font-size:15px}
-.foot{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px}
+.foot{display:grid; grid-template-columns:1.4fr repeat(4, minmax(0, 1fr)); gap:36px}
+@media (max-width: 1020px){ .foot{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:32px 24px} .foot > div:first-child{grid-column:1 / -1} }
+@media (max-width: 600px){ .foot{grid-template-columns:repeat(2, minmax(0, 1fr))} }
 footer .brand{color:#fff}
 footer .brand-mark{width:40px; height:40px}
 footer h4{color:#fff; font-size:15px; margin-bottom:12px}
@@ -468,7 +515,7 @@ footer a:hover{color:var(--lima)}
 
 /* ═══════════ IMPRESIÓN ═══════════ */
 @media print{
-  .top, .traces, .hero-cta, .toast, .burger, .theme, .obs-cta, .form-actions, .skip, .nojs{display:none!important}
+  .top, .traces, .hero-cta, .toast, .arriba, .redes-acciones, .burger, .theme, .obs-cta, .form-actions, .skip, .nojs{display:none!important}
   body{background:#fff; color:#000; font-size:12pt}
   .hero, .dark, .case, .result{background:#fff!important; color:#000!important}
   .hero h1, .result h3, .case h3, .channels b{color:#000!important}
@@ -506,6 +553,14 @@ footer a:hover{color:var(--lima)}
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-tema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3h2.5V21"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-vcard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="11" r="2.3"/><path d="M5.6 16.5c.6-1.8 1.9-2.7 3.4-2.7s2.8.9 3.4 2.7M14.5 10h4M14.5 13.5h3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-arriba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
   </defs>
 </svg>
 
@@ -522,6 +577,7 @@ footer a:hover{color:var(--lima)}
       <a href="#observatorio">Observatorio</a>
       <a href="#casos">Casos</a>
       <a href="#firma">La firma</a>
+      <a href="#redes">Redes</a>
       <a class="btn btn-lima" href="#contacto">Agendar diagnóstico</a>
     </nav>
     <div class="top-actions">
@@ -810,7 +866,7 @@ footer a:hover{color:var(--lima)}
       <h2>Hablemos en privado.</h2>
       <p class="lede">La primera sesión es de diagnóstico y no tiene costo. Lo que comparta queda bajo confidencialidad aunque la relación no llegue a formalizarse.</p>
       <div class="channels">
-        <a href="#" id="ch-wa" class="wa-only"><svg aria-hidden="true"><use href="#i-wa"/></svg><p><b>WhatsApp prioritario</b><span>Respuesta el mismo día en horario hábil</span></p></a>
+        <a href="#" id="ch-wa" class="wa-only"><svg aria-hidden="true"><use href="#i-wa"/></svg><p><b>WhatsApp prioritario · <span class="wa-num" data-wa-num>33 1486 9677</span></b><span>Respuesta el mismo día en horario hábil</span></p></a>
         <a href="#" id="ch-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg><p><b id="ch-mail-t">Correo de contacto</b><span id="ch-mail-s">Buzón confidencial de la firma</span></p></a>
         <div><svg aria-hidden="true"><use href="#i-pin"/></svg><p><b>San Pedro Tlaquepaque, Jalisco</b><span>Domicilio social, operación en toda la República</span></p></div>
         <div><svg aria-hidden="true"><use href="#i-clock"/></svg><p><b>Lunes a viernes, 9:00 a 19:00</b><span>Célula de crisis disponible 24/7 para clientes activos</span></p></div>
@@ -870,6 +926,28 @@ footer a:hover{color:var(--lima)}
     </div>
   </div>
 </section>
+
+<!-- ═══════════ REDES ═══════════
+     Enlaces oficiales. Los destinos se toman de CONFIG.redes, CONFIG.whatsapp
+     y CONFIG.email al cargar; los href escritos aquí son el respaldo. -->
+<section class="alt alt-top" id="redes" aria-labelledby="redes-h2">
+  <div class="wrap">
+    <h2 id="redes-h2">Nuestras redes oficiales.</h2>
+    <p class="lede">Siga el análisis de la firma y escríbanos por el canal que prefiera. Estos son los únicos perfiles oficiales de Consensus Estrategia.</p>
+    <div class="redes-grid">
+      <a class="red wa-only" href="https://wa.me/523314869677?text=Hola%20Consensus%20Estrategia%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa data-red="whatsapp"><span class="red-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="red-txt"><b>WhatsApp</b><span data-wa-num>33 1486 9677</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://consensusestrategia.github.io/Home/" target="_blank" rel="noopener" data-red="web"><span class="red-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="red-txt"><b>Página oficial</b><span>consensusestrategia.github.io</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://www.instagram.com/consensusestrategia/" target="_blank" rel="noopener" data-red="instagram"><span class="red-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="red-txt"><b>Instagram</b><span>@consensusestrategia</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://www.facebook.com/share/19wMXY6VQg/" target="_blank" rel="noopener" data-red="facebook"><span class="red-ico"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span class="red-txt"><b>Facebook</b><span>Consensus Estrategia</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="https://www.youtube.com/@CONSENSUSESTRATEGIA" target="_blank" rel="noopener" data-red="youtube"><span class="red-ico"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><span class="red-txt"><b>YouTube</b><span>@CONSENSUSESTRATEGIA</span></span> <span class="sr">(abre en una pestaña nueva)</span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="red" href="mailto:consensusestrategia@gmail.com" data-mail data-red="correo"><span class="red-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="red-txt"><b>Correo</b><span data-mail-txt>consensusestrategia@gmail.com</span></span><svg class="red-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+    </div>
+    <div class="redes-acciones">
+      <button class="btn btn-lima" type="button" id="redes-vcf"><svg aria-hidden="true"><use href="#i-vcard"/></svg>Guardar contacto</button>
+      <button class="btn btn-line" type="button" id="redes-share"><svg aria-hidden="true"><use href="#i-share"/></svg>Compartir</button>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -881,12 +959,14 @@ footer a:hover{color:var(--lima)}
       </div>
       <div><h4>Firma</h4><ul><li><a href="#areas">Áreas de práctica</a></li><li><a href="#metodo">Método</a></li><li><a href="#firma">Principios</a></li><li><a href="#casos">Casos</a></li></ul></div>
       <div><h4>Inteligencia</h4><ul><li><a href="#observatorio">Observatorio</a></li><li><a href="#diagnostico">Diagnóstico rápido</a></li><li><a href="#sectores">Sectores</a></li><li><a href="#faq-h">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li class="wa-only"><a data-wa href="https://wa.me/523314869677?text=Hola%20Consensus%20Estrategia%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp <span class="wa-num" data-wa-num>33 1486 9677</span></a></li><li><a data-mail href="mailto:consensusestrategia@gmail.com">Correo electrónico</a></li><li><a href="#redes">Redes sociales</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#" data-legal="privacidad">Aviso de privacidad</a></li><li><a href="#" data-legal="nda">Confidencialidad y NDA</a></li><li><a href="#" data-legal="terminos">Términos de servicio</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year">2026</span> Consensus Estrategia, S. de R.L. de C.V. Derechos reservados.</span><span>San Pedro Tlaquepaque, Jalisco, México</span></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="arriba" id="arriba" type="button" title="Volver al inicio de la página"><svg aria-hidden="true"><use href="#i-arriba"/></svg>Ir arriba</button>
 
 <script>
 (() => {
@@ -938,6 +1018,17 @@ const CONFIG = {
   /* Rutas reales de los documentos legales. Mientras sean '' el enlace
      se marca como pendiente y no se simula que ya están publicados. */
   enlacesLegales: { privacidad:'', nda:'', terminos:'' },
+
+  /* Redes oficiales. Alimentan la sección Redes, la tarjeta de contacto
+     descargable (.vcf) y el botón Compartir. */
+  redes: {
+    web:       'https://consensusestrategia.github.io/Home/',
+    instagram: 'https://www.instagram.com/consensusestrategia/',
+    facebook:  'https://www.facebook.com/share/19wMXY6VQg/',
+    youtube:   'https://www.youtube.com/@CONSENSUSESTRATEGIA'
+  },
+  /* Mensaje con el que abre WhatsApp desde la sección Redes y el pie. */
+  waSaludo: 'Hola Consensus Estrategia, me gustaría recibir información.',
 
   /* Medición: desactivada por omisión. La capa funciona aunque no haya
      proveedor; nunca viajan datos personales ni contexto del cliente. */
@@ -1527,6 +1618,79 @@ $('#ch-mail-s').textContent = /@(gmail|hotmail|outlook|yahoo|live|icloud)\./i.te
   : 'Buzón institucional confidencial';
 if (waListo) $('#ch-wa').href = 'https://wa.me/' + telefono;
 else $$('.wa-only').forEach(el => el.hidden = true);
+
+/* WhatsApp visible en todo el sitio: un solo origen, CONFIG.whatsapp.
+   523314869677 → 33 1486 9677. */
+const waVisible = telefono.slice(-10).replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3');
+if (waListo){
+  $$('[data-wa-num]').forEach(el => { el.textContent = waVisible; });
+  $$('[data-wa]').forEach(a => { a.href = waLink(CONFIG.waSaludo); });
+}
+$$('[data-mail]').forEach(a => { a.href = 'mailto:' + CONFIG.email; });
+$$('[data-mail-txt]').forEach(el => { el.textContent = CONFIG.email; });
+
+/* ═══════════════════════════════════════════════════════════
+   12b · REDES: enlaces, tarjeta de contacto y compartir
+   ═══════════════════════════════════════════════════════════ */
+$$('[data-red]').forEach(a => {
+  const destino = CONFIG.redes[a.dataset.red];
+  if (destino) a.href = destino;
+  a.addEventListener('click', () => trackEvent('redes_click', { red:a.dataset.red }));
+});
+
+/* vCard 3.0: los valores se escapan según la norma (\ , ; y saltos). */
+const vEsc = s => String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+$('#redes-vcf').addEventListener('click', () => {
+  const lineas = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'N:;Consensus Estrategia;;;', 'FN:Consensus Estrategia', 'ORG:Consensus Estrategia',
+    waListo ? 'TEL;TYPE=CELL,VOICE:+' + telefono.slice(0, 2) + ' ' + waVisible : '',
+    'EMAIL;TYPE=INTERNET:' + CONFIG.email,
+    'URL:' + CONFIG.redes.web,
+    'ADR;TYPE=WORK:;;;San Pedro Tlaquepaque;Jalisco;;México',
+    'X-SOCIALPROFILE;TYPE=instagram:' + CONFIG.redes.instagram,
+    'X-SOCIALPROFILE;TYPE=facebook:' + CONFIG.redes.facebook,
+    'X-SOCIALPROFILE;TYPE=youtube:' + CONFIG.redes.youtube,
+    'NOTE:' + vEsc('Consultoría estratégica para gobierno, legislatura, campaña y empresa.'),
+    'END:VCARD'
+  ].filter(Boolean).join('\r\n');
+  const url = URL.createObjectURL(new Blob([lineas], { type:'text/vcard;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Consensus-Estrategia.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Contacto descargado: ábralo para guardarlo en su teléfono');
+  trackEvent('redes_vcard');
+});
+
+/* Compartir: menú nativo del teléfono; si no existe, copia el enlace. */
+$('#redes-share').addEventListener('click', async () => {
+  const base = CONFIG.siteUrl ? CONFIG.siteUrl.replace(/\/+$/, '') + '/'
+    : /^https?:$/.test(location.protocol) ? location.origin + location.pathname
+    : CONFIG.redes.web;
+  const url = base + '#redes';
+  trackEvent('redes_compartir');
+  if (navigator.share){
+    try { await navigator.share({ title:'Consensus Estrategia', text:'Redes y contacto de Consensus Estrategia', url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  toast(await copiar(url) ? 'Enlace copiado' : 'No fue posible copiar el enlace: ' + url);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   12c · BOTÓN IR ARRIBA
+   ═══════════════════════════════════════════════════════════ */
+const arriba = $('#arriba');
+let rafArriba = 0;
+const revisaArriba = () => { rafArriba = 0; arriba.classList.toggle('ver', scrollY > Math.min(600, innerHeight * .8)); };
+addEventListener('scroll', () => { if (!rafArriba) rafArriba = requestAnimationFrame(revisaArriba); }, { passive:true });
+revisaArriba();
+arriba.addEventListener('click', () => {
+  scrollTo({ top:0, behavior: reduce() ? 'auto' : 'smooth' });
+  const marca = $('.top .brand');
+  if (marca) marca.focus({ preventScroll:true });
+  trackEvent('ir_arriba');
+});
 
 $$('[data-legal]').forEach(a => {
   const destino = CONFIG.enlacesLegales[a.dataset.legal];
